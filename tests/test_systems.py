@@ -86,7 +86,30 @@ def test_array_backend(shape):
     g = np.random.default_rng(42)
     a, b = [g.standard_normal(s, dtype="f") for s in ((m, k), (k, n))]
     y, stats = execute_matmul(a, b)
-    np.testing.assert_allclose(y, a @ b, atol=5e-6)
+    # Compare against a higher-precision dot. Tiling changes the addition
+    # order, so a second FP32 GEMM is a platform-dependent reference.
+    a64, b64 = a.astype("d"), b.astype("d")
+    expected = a64 @ b64
+    # At most 16 terms per tile, followed by one add per partial sum.
+    # gamma_d * |A| @ |B| also handles cancellation near zero.
+    depth = min(k, 16) + (k + 15) // 16
+    u = np.finfo(np.float32).eps.item() / 2
+    gamma = depth * u / (1 - depth * u)
+    bound = gamma * (np.abs(a64) @ np.abs(b64))
+    np.testing.assert_array_less(np.abs(y - expected), bound + np.finfo(float).tiny)
     assert stats["issued_macs"] >= stats["useful_macs"] == m * k * n
     with pytest.raises(ValueError):
         execute_matmul(a, b, sram_bytes=64)
+
+
+def test_integer_tiles_are_exact():
+    from titan.architecture import execute_matmul
+
+    # Products and partial sums fit the exact integer range of FP32.
+    rng = np.random.default_rng(35)
+    a = rng.integers(-7, 8, size=(31, 65))
+    b = rng.integers(-7, 8, size=(65, 33))
+    expected = a @ b
+    for side in (4, 8, 16):
+        actual, _ = execute_matmul(a.astype("f"), b.astype("f"), side=side)
+        np.testing.assert_array_equal(actual, expected)
