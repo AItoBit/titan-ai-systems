@@ -58,3 +58,35 @@ def test_autotuner_requires_parity():
         tune({"bad": lambda: np.zeros(1)}, np.ones(1))
     best, _ = tune({"good": lambda: np.ones(1)}, np.ones(1))
     assert best == "good"
+
+
+def test_cycle_model():
+    from titan.architecture import Instruction, simulate
+
+    w = [
+        Instruction("ld", "r1", addresses=tuple(range(0, 128, 4))),
+        Instruction("fma", "r2", ("r1", "r1")),
+    ]
+    result = simulate([w, w], {"ld": 3, "fma": 4}, ports=2, miss_cycles=10)
+    assert result["cycles"] == 15
+    assert result["events"]["merged"] == result["events"]["misses"] == 1
+    assert result["trace"] == [
+        (0, 0, 0, 10),
+        (1, 1, 0, 10),
+        (10, 0, 1, 14),
+        (11, 1, 1, 15),
+    ]
+
+
+@pytest.mark.parametrize("shape", [(1, 1, 1), (32, 64, 16), (19, 35, 23)])
+def test_array_backend(shape):
+    from titan.architecture import execute_matmul
+
+    m, k, n = shape
+    g = np.random.default_rng(42)
+    a, b = [g.standard_normal(s, dtype="f") for s in ((m, k), (k, n))]
+    y, stats = execute_matmul(a, b)
+    np.testing.assert_allclose(y, a @ b, atol=5e-6)
+    assert stats["issued_macs"] >= stats["useful_macs"] == m * k * n
+    with pytest.raises(ValueError):
+        execute_matmul(a, b, sram_bytes=64)

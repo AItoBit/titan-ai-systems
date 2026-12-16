@@ -69,6 +69,7 @@ def random_weights(c, seed=7):
 
 def checkpoint(directory):
     """Load an unscaled, bias-free Llama directory. Token IDs are the public API."""
+    import ml_dtypes  # noqa: F401  Register BF16 with NumPy.
     from safetensors import safe_open
 
     directory = Path(directory)

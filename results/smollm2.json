@@ -1,0 +1,23 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "prompt": "The capital of France is",
+  "generated_ids": [
+    260,
+    3575,
+    282,
+    260,
+    1798,
+    30,
+    198,
+    198,
+    504,
+    3575,
+    282,
+    4649
+  ],
+  "text": " the capital of the country.\n\nThe capital of France",
+  "max_abs_error": 5.340576171875e-05,
+  "greedy_matches": 12,
+  "parameters": 134515008
+}

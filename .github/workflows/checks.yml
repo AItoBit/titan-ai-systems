@@ -23,6 +23,9 @@ jobs:
         run: |
           python -m pytest -q
           python tools/check_llama.py
+          TRITON_INTERPRET=1 python tools/interpret.py
+          python research/analyze.py
+          git diff --exit-code -- research/README.md
           python -m titan.local
       - name: Two-rank CPU integration
         run: python -m torch.distributed.run --standalone --nproc-per-node=2 -m titan.distributed
