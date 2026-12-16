@@ -74,5 +74,6 @@ The first command compares every greedy step with Transformers. The second accep
 - [TVM #21239](https://github.com/apache/tvm/pull/21239) imports ONNX CenterCropPad with a constant target shape and supports symbolic input extents.
 - [TVM #21240](https://github.com/apache/tvm/pull/21240) builds ONNX MelWeightMatrix filters at import time when the five inputs are constant.
 - [TVM #21241](https://github.com/apache/tvm/pull/21241) prevents an in-place addition from modifying shared constants across inference calls.
+- [FlashInfer #10943](https://github.com/flashinfer-ai/flashinfer/pull/10943) separates time spent waiting on a JIT lock and loading artifacts from time spent compiling a kernel.
 
 The [repository study](research/README.md) contains 900 closed PRs, 139 open issue leads, category definitions and a reproducible collector. Follow the PR links for live status.
