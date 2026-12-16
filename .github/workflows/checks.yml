@@ -1,0 +1,32 @@
+name: Titan checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      TRITON_DEFAULT_FP_FUSION: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU reference and offline compilers
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[dev,compiler,cuda]' transformers==4.57.3
+      - name: Numerical and compiler tests
+        run: |
+          python -m pytest -q
+          python tools/check_llama.py
+          python -m titan.local
+      - name: Two-rank CPU integration
+        run: python -m torch.distributed.run --standalone --nproc-per-node=2 -m titan.distributed
+      - name: Offline CUDA compilation
+        run: |
+          python tools/build_cuda.py 80
+          python tools/build_cuda.py 90

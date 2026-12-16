@@ -1,0 +1,16 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'paged_decode32' for 'sm_90'
+ptxas info    : Function properties for paged_decode32
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 28 registers, used 0 barriers
+ptxas info    : Compile time = 26.500 ms
+ptxas info    : Compiling entry function 'rmsnorm' for 'sm_90'
+ptxas info    : Function properties for rmsnorm
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 29 registers, used 1 barriers, 1024 bytes smem
+ptxas info    : Compile time = 18.797 ms
+ptxas info    : Compiling entry function 'wmma_gemm' for 'sm_90'
+ptxas info    : Function properties for wmma_gemm
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers
+ptxas info    : Compile time = 12.586 ms

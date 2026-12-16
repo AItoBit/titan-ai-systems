@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "titan-ai-systems"
+version = "0.1.0"
+description = "An experimental compiler-driven inference stack"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "safetensors>=0.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9"]
+compiler = ["triton>=3.4", "jax>=0.6"]
+cuda = ["nvidia-cuda-nvrtc-cu12", "nvidia-cuda-runtime-cu12", "nvidia-cuda-nvcc-cu12", "nvidia-cuda-cccl-cu12"]
+reference = ["torch>=2.5"]
+
+[project.scripts]
+titan = "titan.__main__:main"
+
+[tool.setuptools]
+packages = ["titan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
