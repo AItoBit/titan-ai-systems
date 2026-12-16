@@ -67,5 +67,10 @@ The first command compares every greedy step with Transformers. The second accep
 
 - [Triton #13274](https://github.com/triton-lang/triton/pull/13274) handles profiles with FLOP counts and missing byte counters in Proton.
 - [FlashAttention #3385](https://github.com/Dao-AILab/flash-attention/pull/3385) resets gradients of named tensor arguments between benchmark iterations.
+- [Triton #13276](https://github.com/triton-lang/triton/pull/13276) preserves the plotted benchmark when the display window closes before export.
+- [FlashAttention #3386](https://github.com/Dao-AILab/flash-attention/pull/3386) handles empty sequence lengths in the BERT unpadding helpers.
+- [TVM #21237](https://github.com/apache/tvm/pull/21237) lets a broadcast reduction reach a fallback GPU schedule.
+- [TVM #21238](https://github.com/apache/tvm/pull/21238) checks packed call result shapes before CUDA graph capture.
+- [TVM #21239](https://github.com/apache/tvm/pull/21239) imports ONNX CenterCropPad with a constant target shape and supports symbolic input extents.
 
 The [repository study](research/README.md) contains 900 closed PRs, 139 open issue leads, category definitions and a reproducible collector. Follow the PR links for live status.
