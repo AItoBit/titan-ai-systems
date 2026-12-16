@@ -72,5 +72,7 @@ The first command compares every greedy step with Transformers. The second accep
 - [TVM #21237](https://github.com/apache/tvm/pull/21237) lets a broadcast reduction reach a fallback GPU schedule.
 - [TVM #21238](https://github.com/apache/tvm/pull/21238) checks packed call result shapes before CUDA graph capture.
 - [TVM #21239](https://github.com/apache/tvm/pull/21239) imports ONNX CenterCropPad with a constant target shape and supports symbolic input extents.
+- [TVM #21240](https://github.com/apache/tvm/pull/21240) builds ONNX MelWeightMatrix filters at import time when the five inputs are constant.
+- [TVM #21241](https://github.com/apache/tvm/pull/21241) prevents an in-place addition from modifying shared constants across inference calls.
 
 The [repository study](research/README.md) contains 900 closed PRs, 139 open issue leads, category definitions and a reproducible collector. Follow the PR links for live status.

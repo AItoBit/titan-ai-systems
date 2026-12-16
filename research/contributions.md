@@ -11,6 +11,8 @@
 | [TVM #21237](https://github.com/apache/tvm/pull/21237) | A broadcast spatial axis survived GEMV normalization and broke a four-loop unpack. | 51 DLight tests passed, including the new fallback regression. The PyTorch example compiled for SM80 without GPU execution. |
 | [TVM #21238](https://github.com/apache/tvm/pull/21238) | CUDA graph capture incorrectly lifted a packed call with a data-dependent result shape. | All 13 CUDA graph rewrite tests passed on CPU after rebuilding the compiler. |
 | [TVM #21239](https://github.com/apache/tvm/pull/21239) | The Relax importer could not lower ONNX CenterCropPad. | Six comparisons against ONNX Runtime and one rejection test passed. The wider padding run had 10 passes and two pre-existing skips. Target shapes must be constant. |
+| [TVM #21240](https://github.com/apache/tvm/pull/21240) | The Relax importer rejected ONNX MelWeightMatrix even when all five inputs were constant. | Nine CPU tests passed, including three comparisons against ONNX Runtime. A broader run passed 177 tests and reproduced two existing floating-point Range failures on both branches. |
+| [TVM #21241](https://github.com/apache/tvm/pull/21241) | Constant folding put a writable buffer in the constant pool. Repeated inference on identical input produced a different result each time. | Both regressions failed on the base commit. All 57 tests passed after the change. Six calls across two VMs returned 1 every time. |
 
 The links show the current review state. Submission and merge are distinct events.
 
@@ -23,8 +25,10 @@ I compare recent merged changes to the failing code path, reproduce the symptom 
 - [TVM #20985](https://github.com/apache/tvm/pull/20985) and [#20122](https://github.com/apache/tvm/pull/20122) use schedule rejection for unsupported GEMV patterns. The new test checks both rejection and successful fallback.
 - [TVM #20485](https://github.com/apache/tvm/pull/20485) and [#16691](https://github.com/apache/tvm/pull/16691) exercise CUDA graph planning at the IR level. A fixed input isolates the data-dependent output of `relax.run.nonzero`.
 - [TVM #20152](https://github.com/apache/tvm/pull/20152) and [#20937](https://github.com/apache/tvm/pull/20937) show how the ONNX frontend handles versioned operators, axes and unsupported dynamic inputs. The [operator specification](https://onnx.ai/onnx/operators/onnx__CenterCropPad.html) sets the default to all axes. The tests include an odd crop and an odd pad in the same tensor.
+- [TVM #20952](https://github.com/apache/tvm/pull/20952) checks DFT against ONNX Runtime. [#20937](https://github.com/apache/tvm/pull/20937) distinguishes constant and runtime inputs. The filter bank tests include a short transform where adjacent mel frequencies land in the same DFT bin.
+- [TVM #16129](https://github.com/apache/tvm/pull/16129) identifies which input storage a call may reuse. [#18736](https://github.com/apache/tvm/pull/18736) checks the structure of folded calls. The new tests check both sides of the same call. Its writable input needs fresh storage on every invocation, while its read-only input can still be folded.
 
-The three TVM regressions were tested on a local build of [3102b6a2](https://github.com/apache/tvm/commit/3102b6a2c33725669c0b13e76ea5cc926a10d287) with TIRx 0.1.0. All nine new cases failed before the changes and passed afterwards. The full pre-commit bootstrap hit a TLS certificate error. Targeted Ruff, clang-format, ASF header, file type and whitespace checks passed.
+The five TVM changes were tested on a local build of [3102b6a2](https://github.com/apache/tvm/commit/3102b6a2c33725669c0b13e76ea5cc926a10d287) with TIRx 0.1.0. All 16 new cases failed before the changes and passed afterwards. The full pre-commit bootstrap hit a TLS certificate error. Targeted Ruff, clang-format, ASF header, file type and whitespace checks passed.
 
 ## Candidate work
 
