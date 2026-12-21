@@ -28,7 +28,7 @@ theorem exact_budget (cap actual : Nat) :
 def parseLength (x : Int) := if x < 0 then none else some x.toNat
 theorem reject_negative (x : Int) (h : x < 0) : parseLength x = none := if_pos h
 
-theorem hidden_scale (estimated available : Nat) (omit : available < estimated + 2048)
+theorem hidden_scale (estimated available : Nat) (hidden : available < estimated + 2048)
     (accepted : estimated ≤ available) : available - estimated < 2048 := by omega
 
 theorem peak (cap fixed transient kv : Nat) (fit : fixed + transient ≤ cap) :
