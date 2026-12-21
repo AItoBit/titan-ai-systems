@@ -19,19 +19,19 @@ theorem access (rank : Nat) (k : Int) :
     (0 ≤ k ∧ k < (rank : Int)) ↔ ∃ i : Fin rank, (i.val : Int) = k := by
   constructor
   · intro h
-    exact ⟨⟨k.toNat, by omega⟩, by omega⟩
+    exact ⟨⟨k.toNat, by omega⟩, Int.toNat_of_nonneg h.1⟩
   · rintro ⟨i, rfl⟩
     omega
 
 theorem first_exists (n : Nat) : Nonempty (Fin n) ↔ 0 < n := by
   constructor
   · rintro ⟨i⟩
-    omega
+    exact Nat.zero_lt_of_lt i.isLt
   · exact fun h => ⟨⟨0,h⟩⟩
 
 theorem singleton_stride (i : Fin 1) (s : Nat) : i.val * s = i.val * 0 := by
   have h : i.val = 0 := by omega
-  simp [h]
+  rw [h, Nat.zero_mul, Nat.zero_mul]
 
 theorem broadcast (src dst i : Nat) (ok : src = 1 ∨ src = dst) (hi : i < dst) :
     (if src = 1 then 0 else i) < src := by
