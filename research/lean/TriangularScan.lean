@@ -24,9 +24,10 @@ theorem mono (i n : Nat) (h : i ≤ n) : start i ≤ start n := by
     exact Nat.le_refl _
   | succ n ih =>
     by_cases e : i = n+1
-    · rw [e]
+    · subst i
+      exact Nat.le_refl _
     · have prev := ih (by omega)
-      rw [start (n+1)]
+      rw [start]
       omega
 
 theorem separates (i j k : Nat) (hj : j ≤ i) (h : i < k) :
