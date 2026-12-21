@@ -18,7 +18,7 @@ theorem repeated (n : Nat) : (List.replicate n (2 : Nat)).sum = 2*n := by
 
 theorem equal_bytes (n : Nat) :
     (left n).sum = 2*n+1 ∧ (right n).sum = 2*n+1 := by
-  simp [left,right,repeated,Nat.add_comm]
+  simp [left,right,Nat.mul_comm,Nat.add_comm]
 
 theorem different (n : Nat) (h : 0 < n) : left n ≠ right n := by
   cases n with
