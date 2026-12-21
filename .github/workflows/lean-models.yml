@@ -1,0 +1,24 @@
+name: Lean arithmetic models
+on:
+  push:
+    paths: ['research/lean/*.lean', '.github/workflows/lean-models.yml']
+  pull_request:
+    paths: ['research/lean/*.lean']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan default leanprover/lean4:v4.24.0
+          lean --version
+          for file in research/lean/*.lean; do
+            if test -f "$file"; then lean -DwarningAsError=true "$file"; fi
+          done
