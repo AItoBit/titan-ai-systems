@@ -1,6 +1,6 @@
 import Std
 
-/- Logical event timestamps, single outstanding transfer and scoped participants. Theorems expose required order constraints. They do not model vendor memory semantics or prove a device hang.
+/- Logical event timestamps, single outstanding transfer and inScope participants. Theorems expose required order constraints. They do not model vendor memory semantics or prove a device hang.
 1 https://github.com/triton-lang/triton/issues/13258
 5 https://github.com/NVIDIA/TensorRT-LLM/issues/22799
 51 https://github.com/NVIDIA/cutlass/issues/4021
@@ -50,9 +50,9 @@ theorem divergent (active expected : Nat) (h : active < expected) :
 theorem sentinel (sent released : Nat) (h : released = sent) :
     ¬ complete (sent+1) released := by unfold complete; omega
 
-def scoped (cluster : Bool) (a b : Nat) := cluster = true ∨ a = b
-theorem cross_cta (a b : Nat) (h : a ≠ b) : ¬ scoped false a b := by
-  simp [scoped,h]
+def inScope (cluster : Bool) (a b : Nat) := cluster = true ∨ a = b
+theorem cross_cta (a b : Nat) (h : a ≠ b) : ¬ inScope false a b := by
+  simp [inScope,h]
 
 def handoff (done fence useAt release : Nat) :=
   done ≤ fence ∧ fence < useAt ∧ useAt < release
