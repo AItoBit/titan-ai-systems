@@ -60,7 +60,7 @@ theorem immediate (x : Nat) (xs : List Nat) :
     (stream (x::xs)).head? = some (.payload x) := rfl
 
 theorem suffix_length (a b c : List Nat) :
-    (a ++ b ++ c).length = a.length + b.length + c.length := by simp
+    (a ++ b ++ c).length = a.length + b.length + c.length := by simp [Nat.add_assoc]
 
 theorem preserve (items : List (Nat × Nat)) :
     items.reverse.map Prod.snd = (items.map Prod.snd).reverse := by simp
