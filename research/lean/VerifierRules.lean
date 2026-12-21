@@ -41,8 +41,10 @@ def accum (a b : Ty) := floatOnly a ∧ floatOnly b
 example : ¬ floatOnly .i32 := by unfold floatOnly; decide
 example : ¬ accum .f16 .i32 := by unfold accum floatOnly; decide
 
-def parseSpace (s : String) := s.toInt?
-example : parseSpace "host" = none := by decide
+-- For nonnegative decimal space identifiers, check ASCII bytes before parsing.
+def decimal (bytes : List Nat) := bytes != [] && bytes.all (fun c => decide (48 ≤ c ∧ c ≤ 57))
+example : decimal [104,111,115,116] = false := by decide
+example : decimal [49,50] = true := by decide
 
 def checked {α : Type} (xs : List α) (expected : Nat) :=
   if xs.length = expected then xs.head? else none
