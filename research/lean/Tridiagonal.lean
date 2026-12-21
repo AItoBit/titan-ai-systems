@@ -13,9 +13,12 @@ theorem slope (x y : Nat → Int) (n : Nat)
     (k : Nat) (hk : k ≤ n) :
     (x (k+1) - y (k+1)) - (x k - y k) = x 1 - y 1 := by
   induction k with
-  | zero => omega
+  | zero =>
+    change x 1 - y 1 - (x 0 - y 0) = x 1 - y 1
+    omega
   | succ k ih =>
     have step := same k (by omega)
+    change x (k+2) - y (k+2) - (x (k+1) - y (k+1)) = x 1 - y 1
     unfold row at step
     have prev := ih (by omega)
     omega
