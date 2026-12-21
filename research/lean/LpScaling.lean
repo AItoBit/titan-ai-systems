@@ -12,7 +12,7 @@ def part (sq : Bool) (xs : List Nat) (x : Nat) :=
 
 theorem product (sq : Bool) (k x : Nat) :
     mass sq (k*x) = mass sq k * mass sq x := by
-  cases sq <;> simp [mass, Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
+  cases sq <;> unfold mass <;> grind
 
 theorem scale (sq : Bool) (k : Nat) (xs : List Nat) :
     total sq (xs.map (fun x => k*x)) = mass sq k * total sq xs := by
@@ -20,8 +20,6 @@ theorem scale (sq : Bool) (k : Nat) (xs : List Nat) :
   | nil => simp [total]
   | cons x xs ih =>
     simp only [total,List.map_cons,List.sum_cons] at ih ⊢
-    change mass sq (k*x) + total sq (xs.map (fun x => k*x)) =
-      mass sq k * (mass sq x + total sq xs)
     rw [ih,product,Nat.mul_add]
 
 theorem invariant (sq : Bool) (k x : Nat) (xs : List Nat)
@@ -35,7 +33,7 @@ theorem invariant (sq : Bool) (k x : Nat) (xs : List Nat)
   have h := Nat.mul_pos hk (Nat.pos_of_ne_zero nz)
   unfold part
   rw [scale,if_neg (Nat.ne_of_gt h),product]
-  exact ⟨_,_,rfl,h,by simp [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]⟩
+  exact ⟨_,_,rfl,h,by grind⟩
 
 example : part true [3,4] 3 = some (9,25) ∧ part false [3,4] 3 = some (3,7) := by decide
 example : part true [0,0] 0 = none := by decide
