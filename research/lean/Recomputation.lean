@@ -21,7 +21,7 @@ theorem triangular (n : Nat) : 2 * work n = n * (n+1) := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [work, Nat.mul_add, ih, Nat.succ_mul, Nat.mul_succ n (n+1)]
+    rw [work, Nat.mul_add, ih, Nat.mul_succ (n+1) (n+1), Nat.succ_mul n (n+1)]
     omega
 
 theorem ten_steps (segments : Nat) :
